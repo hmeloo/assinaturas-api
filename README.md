@@ -7,10 +7,13 @@ API REST para gerenciamento de assinaturas mensais com renovação automática. 
 **Para rodar a aplicação, você precisa:**
 
 1. ✅ **Docker e Docker Compose** (OBRIGATÓRIO)
-2. ✅ **Arquivo `.env`** (já vem incluído no projeto/ZIP)
+2. ✅ **Arquivo `.env`** (gere com `bash scripts/gerar-env.sh`)
 
 **Comandos básicos:**
 ```bash
+# 0. Criar o .env com chaves JWT novas (só na primeira vez)
+bash scripts/gerar-env.sh
+
 # 1. Subir serviços obrigatórios (PostgreSQL, Redis, RabbitMQ, App)
 docker compose -f docker/docker-compose.yml up -d postgres redis rabbitmq app
 
@@ -124,7 +127,7 @@ cd assinaturas-api
 ```
 
 2. **Verifique o arquivo `.env`:**
-   - ✅ O arquivo `.env` **já vem no projeto** 
+   - ✅ Gere o `.env` com `bash scripts/gerar-env.sh` 
 
 3. **Suba os serviços obrigatórios com Docker Compose:**
 ```bash
@@ -240,7 +243,7 @@ src/main/java/br/com/assinaturas/
 
 ```
 assinaturas-api/
-├── .env                    # Variáveis de ambiente (já vem no ZIP)
+├── .env.example            # Modelo das variáveis de ambiente
 ├── docker/
 │   ├── docker-compose.yml  # Orquestração de serviços
 │   └── Dockerfile          # Imagem da aplicação
@@ -317,7 +320,7 @@ assinaturas-api/
 - Aguarde alguns segundos após subir (serviços precisam iniciar)
 
 **Erro "Chave pública JWT não configurada":**
-- O arquivo `.env` já vem no projeto (verifique se existe)
+- Verifique se o `.env` existe; se não, rode `bash scripts/gerar-env.sh`
 - Se necessário, ajuste `JWT_PRIVATE_KEY_PATH` e `JWT_PUBLIC_KEY_PATH` no `.env`
 - Ou use `JWT_PRIVATE_KEY_BASE64` e `JWT_PUBLIC_KEY_BASE64`
 
@@ -374,7 +377,7 @@ Exemplo: `PAYMENT_MODE=FAIL_THEN_SUCCEED` + `PAYMENT_MAX_FAILURES_BEFORE_SUCCESS
 
 ### Arquivo `.env`
 
-- ✅ O arquivo `.env` **já vem incluído no projeto** (ZIP)
+- ✅ Gerado a partir do `.env.example` com `bash scripts/gerar-env.sh`; não é versionado
 - Contém configurações necessárias para rodar a aplicação
 - Principais variáveis:
   - `JWT_PRIVATE_KEY_PATH` / `JWT_PUBLIC_KEY_PATH` - Chaves RSA para JWT
@@ -393,7 +396,7 @@ Exemplo: `PAYMENT_MODE=FAIL_THEN_SUCCEED` + `PAYMENT_MAX_FAILURES_BEFORE_SUCCESS
 
 Este projeto vem em formato **ZIP** 
 
-- ✅ Arquivo `.env` incluído (configurações)
+- ✅ `.env.example` incluído (configurações)
 - ✅ `docker/docker-compose.yml` - Orquestração de serviços
 - ✅ Código-fonte completo
 - ✅ Makefile para facilitar comandos (requer WSL/Linux)
